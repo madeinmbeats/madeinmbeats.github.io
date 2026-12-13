@@ -188,7 +188,7 @@
 
     .release-grid {
       display: grid;
-      grid-template-columns: minmax(240px, 320px);
+      grid-template-columns: repeat(2, minmax(240px, 320px));
       justify-content: center;
       gap: 30px;
       max-width: 900px;
@@ -656,7 +656,7 @@
       }
 
       .release-grid {
-        grid-template-columns: minmax(140px, 320px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
         max-width: 340px;
       }
@@ -756,6 +756,34 @@
         font-size: 0.64rem;
       }
     }
+
+    .video-archive-new-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .video-archive-new-row .video-frame {
+      aspect-ratio: auto;
+    }
+
+    .video-archive-new-row .video-frame video {
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 950px) {
+      .video-archive-new-row { gap: 20px; }
+    }
+
+    @media (max-width: 700px) {
+      .video-archive-new-row { gap: 12px; }
+    }
   </style>
 </head>
 
@@ -811,6 +839,13 @@
     <h2>RECENT RELEASES</h2>
 
     <div class="release-grid">
+      <a class="release-card" href="https://open.spotify.com/intl-de/album/3st7AfjyFzvN11meOuW3IT?si=RkLEDKXFSxS_rkQULY9bnQ" target="_blank" rel="noopener noreferrer">
+        <div class="release-cover">
+          <img data-src="gelatinacover.png" alt="GELATINA album cover">
+        </div>
+        <div class="release-title">GELATINA</div>
+      </a>
+
       <a class="release-card" href="https://open.spotify.com/album/4sGr5kbufO8G2vdJnkXYFE" target="_blank" rel="noopener noreferrer">
         <div class="release-cover">
           <img data-src="offseason.png" alt="OFFSEASON EP cover">
@@ -1114,6 +1149,25 @@
             </video>
           </div>
         </a>
+
+        <div class="video-archive-new-row">
+          <a class="video-entry rotate-left" href="https://youtu.be/QLR7LFr5Lz4?si=32Ka5ExwExt8kUmG" target="_blank" rel="noopener noreferrer">
+            <div class="video-frame">
+              <video autoplay muted loop playsinline preload="none">
+                <source data-src="album09.mp4" type="video/mp4">
+              </video>
+            </div>
+          </a>
+
+          <a class="video-entry rotate-right shift-down" href="https://youtu.be/WGagk_CaIy8?si=RhsmO9wXPOBKXbBq" target="_blank" rel="noopener noreferrer">
+            <div class="video-frame">
+              <video autoplay muted loop playsinline preload="none">
+                <source data-src="album10.mp4" type="video/mp4">
+              </video>
+            </div>
+          </a>
+
+        </div>
 
       </div>
 
